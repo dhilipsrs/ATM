@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>ATM MANAGEMENT SYSTEM</h1>
+
+    <!-- Login Section -->
+    <div id="loginSection" class="card">
+        <h2>ATM Login</h2>
+
+        <input type="text" id="account"
+        placeholder="Enter Account Number">
+
+        <input type="password" id="pin"
+        placeholder="Enter ATM PIN">
+
+        <button onclick="login()">Login</button>
+
+        <p id="loginMessage"></p>
+    </div>
+
+    <!-- ATM Dashboard -->
+    <div id="dashboard" class="card hidden">
+
+        <h2>Welcome to ATM</h2>
+
+        <h3>Available Balance</h3>
+
+        <h2 id="balance">₹5000</h2>
+
+        <div class="menu">
+            <button onclick="checkBalance()">
+                Check Balance
+            </button>
+
+            <button onclick="deposit()">
+                Deposit Money
+            </button>
+
+            <button onclick="withdraw()">
+                Withdraw Money
+            </button>
+
+            <button onclick="showHistory()">
+                Transaction History
+            </button>
+
+            <button class="logout" onclick="logout()">
+                Logout
+            </button>
+        </div>
+
+        <div id="message"></div>
+
+        <div id="history"></div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

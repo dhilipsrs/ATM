@@ -1,0 +1,224 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #141e30, #243b55);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+}
+
+h1 {
+    color: white;
+    margin-bottom: 25px;
+    font-size: 25px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+h2 {
+    color: #243b55;
+    margin-bottom: 20px;
+}
+
+h3 {
+    color: #555;
+    margin-bottom: 10px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 7px;
+    background: #243b55;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #141e30;
+    transform: scale(1.02);
+}
+
+.logout {
+    background: #e63946;
+}
+
+.logout:hover {
+    background: #b51f2a;
+}
+
+.hidden {
+    display: none;
+}
+
+#balance {
+    color: #16a085;
+    font-size: 30px;
+}
+
+#message {
+    margin-top: 20px;
+    color: #243b55;
+    font-weight: bold;
+}
+
+#history {
+    margin-top: 20px;
+    text-align: left;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+let accountNumber = "123456";
+let atmPin = "1234";
+
+let balance = 5000;
+let transactions = [];
+
+function login() {
+
+    let account = document.getElementById("account").value;
+    let pin = document.getElementById("pin").value;
+
+    if (account === accountNumber && pin === atmPin) {
+
+        document.getElementById("loginSection").classList.add("hidden");
+
+        document.getElementById("dashboard").classList.remove("hidden");
+
+        updateBalance();
+
+    } else {
+
+        document.getElementById("loginMessage").innerText =
+        "Invalid Account Number or PIN!";
+    }
+}
+
+function updateBalance() {
+
+    document.getElementById("balance").innerText =
+    "₹" + balance.toFixed(2);
+}
+
+function checkBalance() {
+
+    document.getElementById("message").innerText =
+    "Your Balance: ₹" + balance.toFixed(2);
+}
+
+function deposit() {
+
+    let amount = Number(prompt("Enter Deposit Amount:"));
+
+    if (Number.isFinite(amount) && amount > 0) {
+
+        balance += amount;
+
+        transactions.push("Deposited ₹" + amount.toFixed(2));
+
+        updateBalance();
+
+        document.getElementById("message").innerText =
+        "Money Deposited Successfully!";
+
+    } else {
+
+        document.getElementById("message").innerText =
+        "Please Enter a Valid Amount!";
+    }
+}
+
+function withdraw() {
+
+    let amount = Number(prompt("Enter Withdrawal Amount:"));
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+
+        document.getElementById("message").innerText =
+        "Invalid Amount!";
+
+    } else if (amount > balance) {
+
+        document.getElementById("message").innerText =
+        "Insufficient Balance!";
+
+    } else {
+
+        balance -= amount;
+
+        transactions.push("Withdrawn ₹" + amount.toFixed(2));
+
+        updateBalance();
+
+        document.getElementById("message").innerText =
+        "Please Collect Your Cash!";
+    }
+}
+
+function showHistory() {
+
+    let history = document.getElementById("history");
+
+    history.innerHTML = "<h3>Transaction History</h3>";
+
+    if (transactions.length === 0) {
+
+        history.innerHTML += "No Transactions Found.";
+
+    } else {
+
+        transactions.forEach(function(item) {
+
+            let entry = document.createElement("p");
+            entry.textContent = item;
+            history.appendChild(entry);
+
+        });
+    }
+}
+
+function logout() {
+
+    document.getElementById("dashboard").classList.add("hidden");
+
+    document.getElementById("loginSection").classList.remove("hidden");
+
+    document.getElementById("account").value = "";
+    document.getElementById("pin").value = "";
+
+    document.getElementById("message").innerText = "";
+    document.getElementById("history").innerHTML = "";
+}
