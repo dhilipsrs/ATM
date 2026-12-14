@@ -1,0 +1,120 @@
+
+# ==================================
+# ATM MANAGEMENT SYSTEM
+# Beginner Python Mini Project
+# ==================================
+
+# Account details
+account_number = "123456"
+pin = "1234"
+balance = 5000.0
+
+# Store transaction history
+transactions = []
+
+
+# Login function
+def login():
+    print("\n===== ATM LOGIN =====")
+
+    acc = input("Enter Account Number: ")
+    user_pin = input("Enter ATM PIN: ")
+
+    if acc == account_number and user_pin == pin:
+        print("\nLogin Successful!")
+        return True
+    else:
+        print("\nInvalid Account Number or PIN!")
+        return False
+
+
+# Check balance function
+def check_balance():
+    print("\nYour Current Balance: Rs.", balance)
+
+
+# Deposit function
+def deposit():
+    global balance
+
+    amount = float(input("\nEnter Deposit Amount: Rs."))
+
+    if amount > 0:
+        balance += amount
+        transactions.append("Deposited Rs. " + str(amount))
+        print("Amount Deposited Successfully!")
+        print("New Balance: Rs.", balance)
+    else:
+        print("Invalid Amount!")
+
+
+# Withdraw function
+def withdraw():
+    global balance
+
+    amount = float(input("\nEnter Withdrawal Amount: Rs."))
+
+    if amount <= 0:
+        print("Invalid Amount!")
+
+    elif amount > balance:
+        print("Insufficient Balance!")
+
+    else:
+        balance -= amount
+        transactions.append("Withdrawn Rs. " + str(amount))
+        print("Please Collect Your Cash!")
+        print("Remaining Balance: Rs.", balance)
+
+
+# Transaction history function
+def transaction_history():
+    print("\n===== TRANSACTION HISTORY =====")
+
+    if len(transactions) == 0:
+        print("No Transactions Found.")
+
+    else:
+        for transaction in transactions:
+            print(transaction)
+
+
+# Main ATM program
+def atm_menu():
+
+    while True:
+
+        print("\n===== ATM MENU =====")
+        print("1. Check Balance")
+        print("2. Deposit Money")
+        print("3. Withdraw Money")
+        print("4. Transaction History")
+        print("5. Exit")
+
+        choice = input("\nEnter Your Choice: ")
+
+        if choice == "1":
+            check_balance()
+
+        elif choice == "2":
+            deposit()
+
+        elif choice == "3":
+            withdraw()
+
+        elif choice == "4":
+            transaction_history()
+
+        elif choice == "5":
+            print("\nThank You for Using Our ATM!")
+            break
+
+        else:
+            print("Invalid Choice! Try Again.")
+
+
+# Main program execution
+if login():
+    atm_menu()
+else:
+    print("Login Failed. Please Try Again.")
